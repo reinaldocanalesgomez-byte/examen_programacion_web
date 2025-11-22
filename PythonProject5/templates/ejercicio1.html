@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1 - Calculadora de Compras</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Ejercicio 1</h1>
+        <h2>Calculo de Compras</h2>
+
+        <form action="/calcular_pintura" method="POST" class="form-box">
+            <div class="form-group">
+                <label for="nombre">Ingresa tu Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="edad">Ingresa tu Edad:</label>
+                <input type="number" id="edad" name="edad" min="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cantidad">Ingresa la cantidad de tarros de pintura a comprar:</label>
+                <input type="number" id="cantidad" name="cantidad" min="1" required>
+            </div>
+
+            <button type="submit" class="btn btn-blue">Calcular</button>
+        </form>
+
+        {% if mostrar_resultado %}
+        <div class="resultado-box">
+            <h3>Resultado</h3>
+            <p><strong>Cliente:</strong> {{ nombre }}</p>
+            <p><strong>Edad:</strong> {{ edad }} años</p>
+            <p><strong>Cantidad de tarros:</strong> {{ cantidad }}</p>
+            <p><strong>Total sin descuento:</strong> ${{ "{:,}".format(total_sin_descuento|int).replace(",", ".") }}</p>
+            <p><strong>Descuento aplicado:</strong> {{ descuento }}%</p>
+            <p class="total-final"><strong>Total a pagar:</strong> ${{ "{:,}".format(total_con_descuento|int).replace(",", ".") }}</p>
+        </div>
+        {% endif %}
+
+        <a href="/" class="btn btn-gray">Volver al Menú</a>
+    </div>
+</body>
+</html>
